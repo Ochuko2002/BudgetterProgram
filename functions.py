@@ -25,30 +25,29 @@ def promptSpending():
     spending = 0
 
     while loop == "exit":
-        userInput = input("\nWhat are we recording? An expense or misellenous?: ")
-        response = userInput.strip()
+        userInput = input("\nWhat are we recording? An expense or misellenous? (type \"done\" to calculate): ")
+        response = userInput.strip().lower()
 
-        if response == "Expense" or response == "expense":
+        if response == "expense":
             category = input("\nWhat category is this expense: ")
             loop = "start"
-        elif response == "misellenous" or response == "Misellenous":
+        elif response == "misellenous":
             category = input("\nWhat would you categorize this as: ")
             loop = "start"
     
     # Store the category in a file
 
-    while loop == "start":
-        try:
-            price = int(input("Enter price of purchase (type \"exit\" to exit this category): $"))
-        except ValueError:
-            str(price)
-        else:
-            spending += price
-        
+        while loop == "start":
+            price = (input("Enter price of purchase (type \"exit\" to exit this category): $"))
+
+            if price.strip().lower() == "exit":
+                loop = price
+            else:
+                price = int(price)
+                spending += price
 
 
-        if price == "exit":
-            loop == "exit"
+
 
         # (continues to ask for price of purhcase until i type "1")
 
