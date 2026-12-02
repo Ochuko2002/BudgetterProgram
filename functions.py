@@ -8,13 +8,13 @@
 def promptPaycheck():
     print("\nPaycheck\n-----------------------------------")
 
-    userInput = input("\nDid you recieve a new paycheck? (Y for yes, N for no): ")
-    response = userInput.strip()
+    userInput = input("\nDid you recieve a new paycheck? (Yes or No): ")
+    response = userInput.strip().lower()
 
-    if response == "Y" or response == "y":
+    if response == "yes":
         income = input("\nHow much money did you bring home in your paycheck: $")
         return income
-    elif response == "N" or response == "n":
+    elif response == "n":
         return
 
 # Prompts to ask me for the expenses I spent that day
@@ -38,12 +38,13 @@ def promptSpending():
     # Store the category in a file
 
     while loop == "start":
-        price = int(input("Enter price of purchase (type \"exit\" to exit this category): $"))
-        
         try:
-            spending += price
+            price = int(input("Enter price of purchase (type \"exit\" to exit this category): $"))
         except ValueError:
-            string(price)
+            str(price)
+        else:
+            spending += price
+        
 
 
         if price == "exit":
