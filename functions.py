@@ -12,35 +12,41 @@ def promptPaycheck():
     response = userInput.strip().lower()
 
     if response == "yes":
-        income = input("\nHow much money did you bring home in your paycheck: $")
+        income = input("How much money did you bring home in your paycheck: $")
         return income
     elif response == "n":
         return
 
 # Prompts to ask me for the expenses I spent that day
 def promptSpending():
-    print("\nSpending\n-----------------------------------")
+    print("\n\nSpending\n-----------------------------------")
     
     loop = "exit"
     spending = 0
+    account = {}
+    quantity = 0
 
     while loop == "exit":
-        userInput = input("\nWhat are we recording? An expense or misellenous? (type \"done\" to calculate): ")
+        userInput = input("What are we recording? An expense or misellenous? (type \"done\" to calculate): ")
         response = userInput.strip().lower()
 
         if response == "expense":
-            category = input("\nWhat category is this expense: ")
+            sector = "expense"
+            category = input("What category is this expense: ")
             loop = "start"
         elif response == "misellenous":
-            category = input("\nWhat would you categorize this as: ")
+            sector = "misellenous"
+            category = input("What would you categorize this as: ")
             loop = "start"
-    
-    # Store the category in a file
+        elif response == "done":
+            return sector, category, spending, quantity
 
         while loop == "start":
             price = (input("Enter price of purchase (type \"exit\" to exit this category): $"))
+            quantity += 1
 
             if price.strip().lower() == "exit":
+                account = {category, spending}
                 loop = price
             else:
                 price = int(price)

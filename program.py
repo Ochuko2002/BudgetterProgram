@@ -6,4 +6,4 @@ import functions as func
 income = func.promptPaycheck()
 
 # Prompts to ask me for the expenses I spent that day
-func.promptSpending()
+print(func.promptSpending()) # print() is for testing
